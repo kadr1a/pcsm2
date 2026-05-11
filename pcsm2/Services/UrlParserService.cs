@@ -9,10 +9,10 @@ namespace pcsm2.Services
         {
             if (string.IsNullOrWhiteSpace(input))
                 throw new ArgumentException("URL не может быть пустым");
-                
-            if (!input.StartsWith("http://") && !input.StartsWith("https://"))
+            bool hasScheme = input.Contains("://");
+            if (!hasScheme)
             {
-                input = "http://" + input;
+                input = "http://" + input
             }
             
             return new Uri(input);
